@@ -1,0 +1,131 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Fruit Slice</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hud" aria-label="Панель игры">
+        <div class="hud__left">
+          <div class="pill"><span class="label">Счёт</span> <span id="score" class="value">0</span></div>
+          <div class="pill"><span class="label">Комбо</span> <span id="combo" class="value">x1</span></div>
+        </div>
+        <div class="hud__right">
+          <div class="pill" id="timePill" style="display:none"><span class="label">Время</span> <span id="time" class="value">60</span></div>
+          <div class="pill"><span class="label">Монеты</span> <span id="coins" class="value">0</span></div>
+          <div class="pill"><span class="label">Жизни</span> <span id="lives" class="value">3</span></div>
+        </div>
+      </header>
+
+      <section class="stage" aria-label="Игровая сцена">
+        <canvas id="game" class="stage__canvas" aria-label="Игровой холст"></canvas>
+        <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+          <div class="card">
+            <div class="topline">
+              <div>
+                <h1 id="title">Fruit Slice</h1>
+                <p class="muted" id="subtitle">Режь фрукты мышью или пальцем. Бомбы не трогай.</p>
+              </div>
+              <div class="wallet" aria-label="Кошелёк">
+                <div class="wallet__label muted">Монеты</div>
+                <div id="coinsOverlay" class="wallet__value">0</div>
+              </div>
+            </div>
+
+            <div class="settings" aria-label="Настройки">
+              <div class="setting">
+                <div class="muted setting__label">Режим</div>
+                <select id="modeSelect" class="select">
+                  <option value="classic">Classic</option>
+                  <option value="zen">Zen (60с, без бомб/жизней)</option>
+                  <option value="arcade">Arcade (60с, быстрее)</option>
+                  <option value="hardcore">Hardcore (1 жизнь)</option>
+                </select>
+              </div>
+              <div class="setting">
+                <div class="muted setting__label">Сложность</div>
+                <select id="difficultySelect" class="select">
+                  <option value="easy">Лёгкая</option>
+                  <option value="normal">Нормальная</option>
+                  <option value="hard">Сложная</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="stats" id="scoreStats">
+              <div class="stat"><span class="muted">Лучший</span><span id="best" class="stat__value">0</span></div>
+              <div class="stat"><span class="muted">Последний</span><span id="last" class="stat__value">0</span></div>
+            </div>
+
+            <div class="actions" id="menuActions">
+              <button id="startBtn" class="btn btn--primary" type="button">Играть</button>
+              <button id="reviveBtn" class="btn" type="button" style="display:none">Купить жизнь</button>
+              <button id="shopOpenBtn" class="btn" type="button">Магазин</button>
+              <button id="howBtn" class="btn" type="button">Управление</button>
+            </div>
+
+            <details id="cheats" class="how">
+              <summary>Читы (монеты)</summary>
+              <div class="actions" style="margin-top:10px">
+                <button id="cheatAdd1k" class="btn" type="button">+1000</button>
+                <button id="cheatAdd10k" class="btn" type="button">+10000</button>
+                <button id="cheatResetWallet" class="btn" type="button">Сброс</button>
+              </div>
+              <p class="tiny muted" style="margin-top:8px">Это локально в браузере (localStorage).</p>
+            </details>
+
+            <details id="how" class="how">
+              <summary>Как играть</summary>
+              <ul>
+                <li>Проводи быстрые линии по фруктам, чтобы резать их.</li>
+                <li>Пропустил фрукт — минус жизнь (кроме Zen).</li>
+                <li>Резать бомбу — минус жизни (кроме Zen).</li>
+                <li>Серия попаданий повышает комбо-множитель.</li>
+              </ul>
+            </details>
+
+            <section id="shopPanel" class="shop hidden" aria-label="Магазин">
+              <div class="shop__head">
+                <div>
+                  <div class="shop__title">Магазин</div>
+                  <div class="muted shop__sub">Покупай за монеты (они начисляются за разрезы).</div>
+                </div>
+                <div class="shop__actions">
+                  <button id="shopCloseBtn" class="btn" type="button">Назад</button>
+                </div>
+              </div>
+
+              <div class="shop__sections">
+                <div class="shopSection">
+                  <div class="shopSection__title">Фон</div>
+                  <div id="shopBackgrounds" class="shopGrid"></div>
+                </div>
+
+                <div class="shopSection">
+                  <div class="shopSection__title">Эффект разрезания</div>
+                  <div id="shopEffects" class="shopGrid"></div>
+                </div>
+
+                <div class="shopSection">
+                  <div class="shopSection__title">Краска курсора (след)</div>
+                  <div id="shopCursors" class="shopGrid"></div>
+                </div>
+              </div>
+
+              <div class="shop__foot muted">
+                Подсказка: купленное можно переключать сколько угодно.
+              </div>
+            </section>
+
+            <p class="tiny muted">Подсказка: на телефоне лучше играть в альбомной ориентации.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
